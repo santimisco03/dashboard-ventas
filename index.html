@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Ventas · Santiago Miscovich</title>
+<script src="assets/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e3e6ee; --brand:#2f5bea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:20px 28px; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  .aviso { display:inline-block; margin-top:8px; font-size:12px; background:#fff6e0; color:#8a5a00; padding:3px 10px; border-radius:999px; }
+  main { max-width:1200px; margin:0 auto; padding:24px 28px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi span { display:block; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .kpi strong { display:block; font-size:22px; margin-top:4px; }
+  .insights { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:12px; padding:14px 18px; margin:18px 0; }
+  .insights h2 { font-size:15px; margin:0 0 6px; }
+  .insights li { margin:4px 0; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; }
+  .chart { position:relative; height:280px; }
+  .chart.tall { height:320px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card.wide { grid-column:1/-1; }
+  .card h2 { font-size:15px; margin:0 0 12px; }
+  
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:24px; }
+  footer a { color:var(--brand); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dashboard de Ventas · Tienda de celulares</h1>
+  <p>Período 2025-01 a 2026-11 · Generado con Python + SQLite el 14/12/2026</p>
+  <span class="aviso">Datos ficticios generados para demostración</span>
+</header>
+<main>
+  <section class="kpis"><div class="kpi"><span>Facturación</span><strong>US$ 437.340</strong></div><div class="kpi"><span>Ganancia</span><strong>US$ 71.085</strong></div><div class="kpi"><span>Margen</span><strong>16.3%</strong></div><div class="kpi"><span>Ventas</span><strong>635</strong></div><div class="kpi"><span>Ticket promedio</span><strong>US$ 689</strong></div><div class="kpi"><span>Clientes que recompran</span><strong>20.2%</strong></div></section>
+
+  <section class="insights">
+    <h2>Conclusiones principales</h2>
+    <ul>
+      <li>El mejor mes fue <strong>2026-11</strong>, con US$ 31.444 facturados.</li>
+      <li><strong>Instagram</strong> es el canal que más vende (255 ventas): conviene priorizarlo en la prospección.</li>
+      <li><strong>iPhone 15</strong> es el producto que más factura (US$ 92.347).</li>
+      <li>El 20.2% de las ventas son recompras: la postventa genera negocio.</li>
+    </ul>
+  </section>
+
+  <section class="grid">
+    <div class="card wide"><h2>Facturación y ganancia por mes (USD)</h2><div class="chart tall"><canvas id="cMes"></canvas></div></div>
+    <div class="card"><h2>Facturación por producto</h2><div class="chart"><canvas id="cProd"></canvas></div></div>
+    <div class="card"><h2>Ventas por canal</h2><div class="chart"><canvas id="cCanal"></canvas></div></div>
+    <div class="card"><h2>Ventas por día de la semana</h2><div class="chart"><canvas id="cDia"></canvas></div></div>
+    <div class="card"><h2>Ventas por provincia</h2><table><thead><tr><th>Provincia</th><th>Ventas</th><th>Facturación</th></tr></thead><tbody><tr><td>Mendoza</td><td>361</td><td>US$ 249.990</td></tr><tr><td>Buenos Aires</td><td>93</td><td>US$ 63.592</td></tr><tr><td>Córdoba</td><td>68</td><td>US$ 45.181</td></tr><tr><td>San Juan</td><td>60</td><td>US$ 40.898</td></tr><tr><td>San Luis</td><td>53</td><td>US$ 37.679</td></tr></tbody></table></div>
+    <div class="card wide"><h2>Rendimiento por producto</h2><table><thead><tr><th>Producto</th><th>Unidades</th><th>Facturación</th><th>Margen</th></tr></thead><tbody><tr><td>iPhone 15</td><td>135</td><td>US$ 92.347</td><td>16.8%</td></tr><tr><td>iPhone 16</td><td>92</td><td>US$ 75.843</td><td>15.2%</td></tr><tr><td>iPhone 14</td><td>144</td><td>US$ 75.035</td><td>17.5%</td></tr><tr><td>iPhone 15 Pro</td><td>83</td><td>US$ 73.701</td><td>15.7%</td></tr><tr><td>iPhone 16 Pro</td><td>67</td><td>US$ 72.080</td><td>13.5%</td></tr><tr><td>iPhone 13</td><td>114</td><td>US$ 48.334</td><td>19.8%</td></tr></tbody></table></div>
+    <div class="card wide"><h2>Top 10 clientes que recompraron</h2><table><thead><tr><th>Cliente</th><th>Compras</th><th>Total</th><th>Última compra</th></tr></thead><tbody><tr><td>C0071</td><td>4</td><td>US$ 3.046</td><td>2026-02-08</td></tr><tr><td>C0027</td><td>4</td><td>US$ 2.862</td><td>2026-01-31</td></tr><tr><td>C0050</td><td>4</td><td>US$ 2.846</td><td>2026-07-15</td></tr><tr><td>C0093</td><td>3</td><td>US$ 2.453</td><td>2026-09-30</td></tr><tr><td>C0183</td><td>3</td><td>US$ 2.417</td><td>2026-03-15</td></tr><tr><td>C0004</td><td>4</td><td>US$ 2.386</td><td>2025-02-16</td></tr><tr><td>C0385</td><td>3</td><td>US$ 2.245</td><td>2026-11-22</td></tr><tr><td>C0053</td><td>3</td><td>US$ 2.245</td><td>2025-11-07</td></tr><tr><td>C0300</td><td>3</td><td>US$ 2.228</td><td>2026-06-22</td></tr><tr><td>C0175</td><td>3</td><td>US$ 2.221</td><td>2026-03-23</td></tr></tbody></table></div>
+  </section>
+</main>
+<footer>Proyecto de <a href="https://github.com/santimisco03" target="_blank" rel="noopener">Santiago Miscovich</a> · Python · SQL · Chart.js</footer>
+<script>
+const D = {"meses": ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "facturacion": [11047, 18441, 12781, 15057, 16217, 18240, 14219, 22312, 13914, 18225, 26870, 27302, 21929, 22416, 18725, 15928, 17562, 17305, 21966, 19684, 18298, 17458, 31444], "ganancia": [1913, 2925, 1944, 2494, 2603, 2965, 2291, 3601, 2194, 3095, 4383, 4377, 3841, 3645, 3075, 2366, 2703, 2991, 3484, 3315, 2890, 2823, 5167], "productos": ["iPhone 15", "iPhone 16", "iPhone 14", "iPhone 15 Pro", "iPhone 16 Pro", "iPhone 13"], "prod_fact": [92347, 75843, 75035, 73701, 72080, 48334], "canales": ["Instagram", "WhatsApp", "Marketplace", "Recomendación"], "canal_ventas": [255, 197, 124, 59], "dias": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], "dias_ventas": [66, 69, 74, 75, 117, 111, 123]};
+const azul = "#2f5bea", verde = "#1f9d55";
+const paleta = ["#2f5bea","#1f9d55","#c27c0e","#8e44ad","#d64545","#16a3b8"];
+const usd = v => "US$ " + Math.round(v).toLocaleString("es-AR");
+Chart.defaults.maintainAspectRatio = false;
+new Chart(cMes, { type:"line", data:{ labels:D.meses, datasets:[
+  { label:"Facturación", data:D.facturacion, borderColor:azul, backgroundColor:azul+"22", fill:true, tension:.3 },
+  { label:"Ganancia", data:D.ganancia, borderColor:verde, backgroundColor:verde+"22", fill:true, tension:.3 } ]},
+  options:{ plugins:{ tooltip:{ callbacks:{ label:c => c.dataset.label+": "+usd(c.raw) } } }, scales:{ y:{ ticks:{ callback:usd } } } } });
+new Chart(cProd, { type:"bar", data:{ labels:D.productos, datasets:[{ label:"Facturación", data:D.prod_fact, backgroundColor:azul }] },
+  options:{ indexAxis:"y", plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ callback:usd, maxRotation:0 } }, y:{ ticks:{ autoSkip:false } } } } });
+new Chart(cCanal, { type:"doughnut", data:{ labels:D.canales, datasets:[{ data:D.canal_ventas, backgroundColor:paleta }] }, options:{ plugins:{ legend:{ position:"right" } } } });
+new Chart(cDia, { type:"bar", data:{ labels:D.dias, datasets:[{ label:"Ventas", data:D.dias_ventas, backgroundColor:verde }] },
+  options:{ plugins:{ legend:{ display:false } } } });
+</script>
+</body>
+</html>
